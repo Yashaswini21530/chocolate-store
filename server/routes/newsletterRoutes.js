@@ -1,0 +1,10 @@
+const r = require('express').Router();
+const { body } = require('express-validator');
+const validate = require('../middleware/validate');
+const { adminProtect, allow } = require('../middleware/auth');
+const c = require('../controllers/newsletterController');
+r.post('/subscribe', [body('email').isEmail().withMessage('Valid email required')], validate, c.subscribe);
+r.post('/contact', [body('name').trim().notEmpty().withMessage('Name required'), body('email').isEmail().withMessage('Valid email required'), body('message').trim().isLength({ min: 5 }).withMessage('Message too short')], validate, c.contact);
+r.get('/', adminProtect, allow('newsletter'), c.list);
+r.delete('/:id', adminProtect, allow('newsletter'), c.remove);
+module.exports = r;

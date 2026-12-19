@@ -1,0 +1,12 @@
+const r = require('express').Router();
+const { body } = require('express-validator');
+const validate = require('../middleware/validate');
+const upload = require('../middleware/upload');
+const { adminProtect, allow } = require('../middleware/auth');
+const c = require('../controllers/categoryController');
+r.get('/', c.list);
+r.get('/admin/all', adminProtect, allow('categories', 'products'), (req, res, next) => { req.query.all = 'true'; next(); }, c.list);
+r.post('/', adminProtect, allow('categories'), upload.single('image'), [body('name').trim().notEmpty().withMessage('Name required')], validate, c.create);
+r.put('/:id', adminProtect, allow('categories'), upload.single('image'), c.update);
+r.delete('/:id', adminProtect, allow('categories'), c.remove);
+module.exports = r;

@@ -1,0 +1,12 @@
+const r = require('express').Router();
+const { body } = require('express-validator');
+const validate = require('../middleware/validate');
+const upload = require('../middleware/upload');
+const { adminProtect, allow } = require('../middleware/auth');
+const c = require('../controllers/bannerController');
+r.get('/', c.listPublic);
+r.get('/admin/all', adminProtect, allow('banners'), c.listAll);
+r.post('/', adminProtect, allow('banners'), upload.single('image'), [body('title').trim().notEmpty().withMessage('Title required')], validate, c.create);
+r.put('/:id', adminProtect, allow('banners'), upload.single('image'), c.update);
+r.delete('/:id', adminProtect, allow('banners'), c.remove);
+module.exports = r;

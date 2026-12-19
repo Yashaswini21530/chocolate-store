@@ -1,0 +1,17 @@
+const r = require('express').Router();
+const { body } = require('express-validator');
+const validate = require('../middleware/validate');
+const { adminProtect, allow, superAdminOnly } = require('../middleware/auth');
+const c = require('../controllers/adminController');
+const { ROLES } = require('../config/constants');
+r.post('/login', [body('email').isEmail().withMessage('Valid email required'), body('password').notEmpty().withMessage('Password required')], validate, c.login);
+r.use(adminProtect);
+r.get('/me', c.me);
+r.get('/admins', superAdminOnly, c.listAdmins);
+r.post('/admins', superAdminOnly, [body('name').trim().notEmpty(), body('email').isEmail(), body('password').isLength({ min: 6 }).withMessage('Password min 6 chars'), body('role').isIn(ROLES).withMessage('Invalid role')], validate, c.createAdmin);
+r.put('/admins/:id', superAdminOnly, c.updateAdmin);
+r.delete('/admins/:id', superAdminOnly, c.deleteAdmin);
+r.get('/customers', allow('customers'), c.listCustomers);
+r.get('/customers/:id', allow('customers'), c.getCustomer);
+r.patch('/customers/:id/toggle', allow('customers'), c.toggleCustomer);
+module.exports = r;

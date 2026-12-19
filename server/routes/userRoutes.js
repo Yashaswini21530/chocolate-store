@@ -1,0 +1,13 @@
+const r = require('express').Router();
+const { body } = require('express-validator');
+const validate = require('../middleware/validate');
+const { protect } = require('../middleware/auth');
+const c = require('../controllers/userController');
+const addr = [body('fullName').trim().notEmpty().withMessage('Full name required'), body('phone').trim().matches(/^[0-9+\- ]{10,15}$/).withMessage('Valid phone required'), body('line1').trim().notEmpty().withMessage('Address line required'), body('city').trim().notEmpty().withMessage('City required'), body('state').trim().notEmpty().withMessage('State required'), body('pincode').trim().matches(/^[0-9]{5,8}$/).withMessage('Valid pincode required')];
+r.use(protect);
+r.put('/profile', [body('name').optional().trim().notEmpty()], validate, c.updateProfile);
+r.get('/addresses', c.getAddresses);
+r.post('/addresses', addr, validate, c.addAddress);
+r.put('/addresses/:id', c.updateAddress);
+r.delete('/addresses/:id', c.deleteAddress);
+module.exports = r;

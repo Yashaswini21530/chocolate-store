@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-cream text-choco font-sans antialiased; }
+  h1, h2, h3, h4 { @apply font-display; }
+}
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium transition duration-200 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-choco text-cream hover:bg-cocoa; }
+  .btn-gold { @apply btn bg-caramel text-white hover:bg-[#b08848]; }
+  .btn-outline { @apply btn border border-choco text-choco hover:bg-choco hover:text-cream; }
+  .btn-sm { @apply px-4 py-1.5 text-xs; }
+  .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
+  .input { @apply w-full rounded-lg border border-cocoa/30 bg-white px-3 py-2 text-sm outline-none transition focus:border-caramel focus:ring-2 focus:ring-caramel/30; }
+  .label { @apply mb-1 block text-xs font-medium text-cocoa; }
+  .card { @apply rounded-xl bg-white shadow-sm ring-1 ring-black/5; }
+  .badge { @apply inline-block rounded-full px-2.5 py-0.5 text-xs font-medium; }
+  .section-title { @apply text-3xl font-bold text-choco sm:text-4xl; }
+}

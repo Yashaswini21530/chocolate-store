@@ -1,0 +1,12 @@
+const r = require('express').Router();
+const { body } = require('express-validator');
+const validate = require('../middleware/validate');
+const { optionalAuth, adminProtect, allow } = require('../middleware/auth');
+const c = require('../controllers/couponController');
+const v = [body('code').trim().notEmpty().withMessage('Code required'), body('type').isIn(['percentage', 'fixed']).withMessage('Type must be percentage or fixed'), body('value').isFloat({ min: 1 }).withMessage('Value must be at least 1')];
+r.post('/validate', optionalAuth, c.validate);
+r.get('/', adminProtect, allow('coupons'), c.list);
+r.post('/', adminProtect, allow('coupons'), v, validate, c.create);
+r.put('/:id', adminProtect, allow('coupons'), c.update);
+r.delete('/:id', adminProtect, allow('coupons'), c.remove);
+module.exports = r;

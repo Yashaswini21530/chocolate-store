@@ -1,0 +1,18 @@
+const r = require('express').Router();
+const { body } = require('express-validator');
+const validate = require('../middleware/validate');
+const upload = require('../middleware/upload');
+const { adminProtect, allow } = require('../middleware/auth');
+const c = require('../controllers/productController');
+const create = [body('name').trim().notEmpty().withMessage('Name is required'), body('description').trim().notEmpty().withMessage('Description is required'), body('price').isFloat({ min: 0 }).withMessage('Valid price required'), body('stock').isInt({ min: 0 }).withMessage('Valid stock required'), body('weight').isFloat({ min: 1 }).withMessage('Weight (grams) required'), body('category').notEmpty().withMessage('Category is required')];
+r.get('/', c.list);
+r.get('/by-ids', c.byIds);
+r.get('/admin/all', adminProtect, allow('products'), c.adminList);
+r.get('/admin/:id', adminProtect, allow('products'), c.get);
+r.post('/', adminProtect, allow('products'), upload.array('images', 6), create, validate, c.create);
+r.put('/:id', adminProtect, allow('products'), upload.array('images', 6), c.update);
+r.patch('/:id/stock', adminProtect, allow('products'), c.updateStock);
+r.delete('/:id', adminProtect, allow('products'), c.remove);
+r.get('/:id/related', c.related);
+r.get('/:id', c.get);
+module.exports = r;

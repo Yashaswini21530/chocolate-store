@@ -1,0 +1,10 @@
+const r = require('express').Router();
+const { body } = require('express-validator');
+const validate = require('../middleware/validate');
+const { protect } = require('../middleware/auth');
+const c = require('../controllers/reviewController');
+r.get('/testimonials', c.testimonials);
+r.get('/product/:productId', c.forProduct);
+r.post('/product/:productId', protect, [body('rating').isInt({ min: 1, max: 5 }).withMessage('Rating must be 1 to 5')], validate, c.upsert);
+r.delete('/:id', protect, c.remove);
+module.exports = r;
